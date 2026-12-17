@@ -1,0 +1,7 @@
+network name: lab1
+metwork id: c8f1060f95f1 
+Subnet: 172.19.0.0/16
+gateway: 172.19.0.1
+bridge name: br- c8f1060f95f1 
+c1 IP: 172.19.0.2
+c2 IP: 172.19.0.3
