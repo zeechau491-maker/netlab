@@ -1,2 +1,13 @@
+# secrets
+*.key
+*.pem
+id_*
+.env
+privatekey*
+# big or junk files
 *.pcap
 *.pcapng
+*.log
+node_modules/
+__pycache__/
+clab-*/
