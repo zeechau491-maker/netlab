@@ -1,0 +1,49 @@
+name: day07
+
+services:
+  router:
+    image: nicolaka/netshoot:v0.13
+    container_name: router
+    command: sleep infinity
+    cap_add: [NET_ADMIN]
+    sysctls:
+      net.ipv4.ip_forward: 1
+    networks:
+      left:
+        ipv4_address: 10.10.1.254
+      right:
+        ipv4_address: 10.10.2.254
+
+  client1:
+    image: alpine:3.22
+    container_name: client1
+    cap_add: [NET_ADMIN]
+    command: sh -c "ip route replace 10.10.2.0/24 via 10.10.1.254 && sleep infinity"
+    networks:
+      left:
+        ipv4_address: 10.10.1.10
+
+  client2:
+    image: alpine:3.22
+    container_name: client2
+    cap_add: [NET_ADMIN]
+    command: sh -c "ip route replace 10.10.1.0/24 via 10.10.2.254 && sleep infinity"
+    networks:
+      right:
+        ipv4_address: 10.10.2.10
+
+networks:
+  left:
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: nat-unprotected
+    ipam:
+      config:
+        - subnet: 10.10.1.0/24
+          gateway: 10.10.1.1
+  right:
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: nat-unprotected
+    ipam:
+      config:
+        - subnet: 10.10.2.0/24
+          gateway: 10.10.2.1
